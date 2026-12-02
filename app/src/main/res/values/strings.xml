@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KeepAlive</string>
+    <string name="module_desc">勾选的 App 不被 ColorOS 冻结/查杀/回收（Hans 三道防线 + Athena/Osense 拦截 + adj/procState 托底）。配置: /data/system/keepalive/pkgs.conf</string>
+</resources>

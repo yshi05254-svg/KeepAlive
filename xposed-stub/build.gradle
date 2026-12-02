@@ -1,0 +1,28 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+def resolveSdkDir = {
+    def lp = new File(rootProject.projectDir, "local.properties")
+    if (lp.exists()) {
+        def props = new Properties()
+        lp.withInputStream { props.load(it) }
+        def dir = props.getProperty("sdk.dir")
+        if (dir) return dir
+    }
+    return System.getenv("ANDROID_SDK_ROOT") ?: System.getenv("ANDROID_HOME")
+}
+
+def sdkDir = resolveSdkDir()
+def androidJar = sdkDir ? new File(sdkDir, "platforms/android-36/android.jar") : null
+
+dependencies {
+    if (androidJar != null && androidJar.exists()) {
+        compileOnly files(androidJar)
+    }
+}
